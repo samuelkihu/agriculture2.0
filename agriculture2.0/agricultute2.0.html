@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farming 2.0 - Modern Agricultural Solutions</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .fixed-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -1;
+      background-image: url(agriculture.jpg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .fixed-bg::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .welcome {
+      background-color: rgba(0, 0, 0, 0.6);
+      width: 100%;
+      min-height: 650px;
+      border-radius: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .welcome img {
+      width: 45%;
+      max-width: 500px;
+      height: auto;
+      border-radius: 5px;
+      margin: 20px;
+      flex: 1;
+    }
+
+    .text {
+      color: whitesmoke;
+      padding: 20px;
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    }
+
+    .text p {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .text .highlight {
+      color: rgb(93, 177, 93);
+      font-weight: bold;
+    }
+
+    .btn {
+      border: none;
+      background-color: rgb(30, 171, 65);
+      color: white;
+      font-weight: bolder;
+      padding: 12px 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: rgb(25, 140, 53);
+      transform: translateY(-2px);
+    }
+
+    .discription-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .discription {
+      background-color: rgba(245, 245, 245, 0.9);
+      width: 350px;
+      border-radius: 5px;
+      padding: 20px;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .discription:hover {
+      transform: translateY(-5px);
+    }
+
+    .discription img[type="avg"] {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 15px;
+      display: block;
+    }
+
+    .discription h1 {
+      font-size: 1.2rem;
+      text-align: center;
+      font-weight: bolder;
+      margin-bottom: 15px;
+    }
+
+    .discription p {
+      margin: 10px 0;
+      font-weight: 400;
+      font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+        "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      flex-grow: 1;
+    }
+
+    .discription button {
+      align-self: center;
+      margin-top: 15px;
+    }
+
+    /* main body */
+    .mainbody {
+      background-color: rgba(245, 245, 245, 0.9);
+      padding: 40px 20px;
+      margin-top: 40px;
+      border-radius: 5px;
+    }
+
+    .mainbody h2 {
+      text-align: center;
+      text-decoration: underline;
+      font-weight: bold;
+      color: green;
+      margin-bottom: 30px;
+    }
+
+    .boxwithcontentt {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+      padding: 20px;
+      border-radius: 5px;
+      flex-wrap: wrap;
+    }
+
+    .boxwithcontentt:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .textq {
+      width: 50%;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 500;
+      padding: 20px;
+      min-width: 300px;
+      flex: 1;
+    }
+
+    .textq h2 {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .textq p {
+      margin-bottom: 15px;
+    }
+
+    .images {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .images img {
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .navigationbar {
+      background-color: rgba(255, 255, 255, 0.9);
+      top: 0;
+      position: sticky;
+      z-index: 1000;
+      border-radius: 5px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .navigationbar ul {
+      display: flex;
+      list-style: none;
+      gap: 40px;
+    }
+
+    .navigationbar ul li a {
+      text-decoration: none;
+      color: rgb(0, 0, 0);
+      font-weight: bolder;
+      padding: 10px 15px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .navigationbar ul li a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .footer {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 40px 20px;
+      width: 100%;
+      margin-top: 100px;
+      border-radius: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      color: whitesmoke;
+    }
+
+    .footer-section {
+      width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .footer-section h1 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-section ul li img {
+      height: 20px;
+      width: 20px;
+      margin-right: 10px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .social-icons img {
+      height: 24px;
+      width: 24px;
+      transition: transform 0.3s;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.2);
+    }
+
+    .footer-section input {
+      border-radius: 5px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      margin-bottom: 10px;
+    }
+
+    .submit {
+      border: none;
+      color: rgb(255, 255, 255);
+      background-color: rgb(60, 60, 199);
+      font-weight: bolder;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit:hover {
+      background-color: rgb(45, 45, 160);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .welcome {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .welcome img {
+        width: 90%;
+        margin: 20px auto;
+      }
+      
+      .text {
+        margin-top: 0;
+      }
+      
+      .boxwithcontentt, 
+      .boxwithcontentt:nth-child(even) {
+        flex-direction: column;
+      }
+      
+      .textq {
+        width: 100%;
+      }
+      
+      .navigationbar ul {
+        gap: 20px;
+      }
+      
+      .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="fixed-bg"></div>
+  <div class="navigationbar">
+    <ul>
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#services">SERVICES</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </div>
+  
+  <section id="home" class="welcome">
+    <img src="beautiful-agriculture-sunrise-lush-green-farming-generated-by-ai_979320-11705.avif" alt="Modern Farming" />
+    <div class="text">
+      <h1>WELCOME TO FARMING 2.0</h1>
+      <p>We farm with the existing technology. We can assure you to make you a millionaire with farming.</p>
+      <p>"Connecting farmers with innovative solutions for a thriving agricultural ecosystem"</p>
+      <p class="highlight">Sustainable | Profitable | Innovative</p>
+      <button class="btn" onclick="scrollToSection('services')">EXPLORE MORE</button>
+    </div>
+  </section>
+  
+  <section id="services" class="mainbody">
+    <h2>OUR SERVICES</h2>
+    <div class="boxwithcontentt">
+      <div class="textq">
+        <h2>ANIMAL KEEPING</h2>
+        <p>Animal keeping, also known as animal husbandry, is the practice of breeding and raising livestock for various purposes, including food production, fiber, labor, and companionship.</p>
+        <p><b>It involves the care, management, and breeding of animals such as cattle, sheep, goats, pigs, poultry, and other domesticated species. Animal keeping plays a crucial role in agriculture and rural economies worldwide.</b></p>
+        <p>We provide education on animal keeping, artificial insemination, animal feeds and buying your animal products.</p>
+      </div>
+      <div class="images">
+        <img src="istockphoto-157182162-612x612-1.webp" alt="Animal Keeping" />
+      </div>
+    </div>
+    
+    <div class="boxwithcontentt">
+      <div class="textq">
+        <h2>CROP FARMING</h2>
+        <p>Crop farming, also known as arable farming, is the practice of cultivating crops for food, fiber, medicinal plants, and other products used to sustain and enhance human life.</p>
+        <p><b>Crop farming is a fundamental component of agriculture and plays a crucial role in global food production and economic development.</b></p>
+        <p>We provide education on crop farming, provision of seeds, fertilizers and pesticides plus market linkages for your farm products.</p>
+      </div>
+      <div class="images">
+        <img src="farming-agriculture-landscape-with-agricultural-land-generative-ai_779468-8148.avif" alt="Crop Farming" />
+      </div>
+    </div>
+    
+    <div class="boxwithcontentt">
+      <div class="textq">
+        <h2>HORTICULTURE</h2>
+        <p>Horticulture is the branch of agriculture that focuses on the cultivation, management, and study of plants for human use and enjoyment.</p>
+        <p><b>Horticulture plays a vital role in food production, environmental sustainability, and enhancing the aesthetic value of our surroundings.</b></p>
+        <p>We provide education on horticulture, provision of seeds, fertilizers and pesticides plus market linkages for your farm products.</p>
+      </div>
+      <div class="images">
+        <img src="horticlu.jpg" alt="Horticulture" />
+      </div>
+    </div>
+  </section>
+  
+  <div class="discription-container">
+    <div class="discription">
+      <img src="currency-dollar.svg" alt="Sales" type="avg" />
+      <h1>SALES OF PRODUCTS</h1>
+      <p>Revenue Growth: 10% increase in annual sales. Market Reach: Products distributed to 65 regions/countries. Customer Base: Serving 90+ farmers/retailers. Product Range: 100+ different agricultural products.</p>
+      <button class="btn">VIEW</button>
+    </div>
+
+    <div class="discription">
+      <img src="device-desktop-search.svg" alt="Technology" type="avg" />
+      <h1>TECHNOLOGY USED</h1>
+      <p>GPS-guided tractors and equipment. Drone technology for field monitoring. Soil sensors and moisture probes. Automated irrigation systems. Just-in-time inventory systems. Cooperative farming models. Research and development partnerships.</p>
+      <button class="btn">VIEW</button>
+    </div>
+    
+    <div class="discription">
+      <img src="activity.svg" alt="Methods" type="avg" />
+      <h1>METHODS USED</h1>
+      <p>Sustainable Agriculture: Crop rotation, cover cropping. Precision Farming: Site-specific crop management. Integrated Pest Management: Biological controls. Conservation Tillage: Reduced soil disturbance.</p>
+      <button class="btn">VIEW</button>
+    </div>
+  </div>
+  
+  <footer id="contact" class="footer">
+    <div class="footer-section">
+      <h1>CONTACT</h1>
+      <ul>
+        <li>EMAIL: kihusamuel@farming2.com</li>
+        <li>CALL: 0748-281-670</li>
+        <li><img src="brand-github.svg" alt="GitHub"> GITHUB: farming2.0</li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h1>FOLLOW US ON</h1>
+      <div class="social-icons">
+        <a href="#"><img src="brand-whatsapp.svg" alt="WhatsApp"></a>
+        <a href="#"><img src="brand-facebook.svg" alt="Facebook"></a>
+        <a href="#"><img src="brand-twitter.svg" alt="Twitter"></a>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h1>SUBSCRIBE</h1>
+      <p>Stay updated with our latest farming techniques and offers</p>
+      <input type="email" name="email" placeholder="Type in your email">
+      <button type="submit" class="submit">SUBSCRIBE</button>
+    </div>
+  </footer>
+
+  <script>
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).scrollIntoView({ 
+        behavior: 'smooth' 
+      });
+    }
+    
+    // Add active class to current navigation item
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.navigationbar a');
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          navLinks.forEach(item => item.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
